@@ -15,7 +15,7 @@ export const TimeZone: React.FC<Props> = ({ onChange, value }: Props) => {
             <span style={{ display: "block", marginBottom: 6 }}>タイムゾーン</span>
             <select
                 onChange={onChange}
-                style={{ display: "block", width: "100%", maxWidth: "100%", minWidth: 0, minHeight: 36, boxSizing: "border-box", padding: "8px 10px" }}
+                style={{ display: "block", width: "100%", maxWidth: "100%", inlineSize: "100%", maxInlineSize: "100%", minWidth: 0, minHeight: 36, boxSizing: "border-box", padding: "8px 10px" }}
                 value={value}
                 id="timezone-input"
             >

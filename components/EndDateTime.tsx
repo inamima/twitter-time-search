@@ -23,7 +23,7 @@ export const EndDateTime: React.FC<Props> = ({ onChange, value, timeZone }: Prop
             <span style={{ display: "block", marginBottom: 6 }}>次の時間以前</span>
             <input
                 type="datetime-local"
-                style={{ display: "block", width: "100%", maxWidth: "100%", minWidth: 0, minHeight: 36, boxSizing: "border-box", padding: "8px 10px" }}
+                style={{ display: "block", width: "100%", maxWidth: "100%", inlineSize: "100%", maxInlineSize: "100%", minWidth: 0, minHeight: 36, boxSizing: "border-box", padding: "8px 10px" }}
                 value={localValue}
                 onChange={onInputChange}
             />

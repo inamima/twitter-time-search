@@ -62,12 +62,14 @@ export const Main: React.FC = () => {
             padding: "24px 16px",
             color: "#222",
             fontFamily: "Roboto, sans-serif",
+            width: "100%",
+            overflowX: "hidden",
         }}>
             <h1 style={{ margin: 0 }}>
                 <a href="/" style={{ color: "inherit", textDecoration: "none" }}>Twitter Time Search</a>
             </h1>
             <Usage/>
-            <div style={{ border: "1px solid #ddd", borderRadius: 8, padding: 16, background: "#fff" }}>
+            <div style={{ border: "1px solid #ddd", borderRadius: 8, padding: 16, background: "#fff", width: "100%", overflowX: "hidden" }}>
                 <form method={"post"} onSubmit={handleSubmit}>
                     <div style={{ display: "grid", gap: 12 }}>
                         <KeywordText value={state.keyword} onChange={onKeywordChange} />
