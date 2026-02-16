@@ -1,41 +1,32 @@
 import * as React from 'react';
-import moment, { Moment } from 'moment-timezone'
-import MomentUtils from '@date-io/moment'
-import { withStyles, WithStyles, createStyles } from '@material-ui/core/styles';
-import { DateTimePicker, MuiPickersUtilsProvider,  } from '@material-ui/pickers'
+import moment from 'moment-timezone'
 
-moment.locale("ja");
-
-const styles = createStyles({
-    container: {
-        display: 'flex',
-        flexWrap: 'wrap',
-    },
-    endField: {
-        width: "100%",
-    }
-});
-
-
-type Props = WithStyles<typeof styles>
-    & { onChange: (date: Moment | null) => void }
-    & { value: string };
-
-
-const _EndDateTime: React.FC<Props> = ({ classes, onChange, value}: Props) => {
-    return (
-        <MuiPickersUtilsProvider utils={MomentUtils}>
-            <DateTimePicker
-                ampm={false}
-                className={classes.endField}
-                format={'YYYY/MM/DD HH:mm'}
-                label="次の時間以前"
-                margin={"normal"}
-                onChange={onChange}
-                value={value}
-            />
-        </MuiPickersUtilsProvider>
-    );
+type Props = {
+    onChange: (date: string | null) => void;
+    value: string;
+    timeZone: string;
 };
 
-export const EndDateTime = withStyles(styles)(_EndDateTime);
+export const EndDateTime: React.FC<Props> = ({ onChange, value, timeZone }: Props) => {
+    const localValue = moment(value).tz(timeZone).format("YYYY-MM-DDTHH:mm");
+
+    const onInputChange = (ev: React.ChangeEvent<HTMLInputElement>) => {
+        if (!ev.target.value) {
+            onChange(null);
+            return;
+        }
+        onChange(moment.tz(ev.target.value, "YYYY-MM-DDTHH:mm", timeZone).toISOString());
+    };
+
+    return (
+        <label style={{ display: "block", textAlign: "left" }}>
+            <span style={{ display: "block", marginBottom: 6 }}>次の時間以前</span>
+            <input
+                type="datetime-local"
+                style={{ width: "100%", minHeight: 36, boxSizing: "border-box", padding: "8px 10px" }}
+                value={localValue}
+                onChange={onInputChange}
+            />
+        </label>
+    );
+};

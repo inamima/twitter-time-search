@@ -1,20 +1,9 @@
 import React from "react";
-import {createStyles, withStyles, WithStyles} from "@material-ui/core/styles";
-import Box from '@material-ui/core/Box'
 
-const styles = () => createStyles({});
-
-
-type Props = WithStyles<typeof styles>;
-
-
-const _Usage: React.FC<Props> = () => {
+export const Usage: React.FC = () => {
     return (
-        <Box pt={2} pb={2}>
+        <p style={{ padding: "16px 0", margin: 0 }}>
             Twitterで年/月/日/時/分を指定した検索を行いやすくするツール。
-        </Box>
+        </p>
     );
 };
-
-
-export const Usage = withStyles(styles)(_Usage);

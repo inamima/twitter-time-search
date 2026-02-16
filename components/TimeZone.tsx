@@ -1,46 +1,28 @@
 import * as React from 'react';
-import Select from '@material-ui/core/Select';
 import moment from "moment-timezone";
-import FormControl from '@material-ui/core/FormControl';
-import InputLabel from '@material-ui/core/InputLabel';
-import { withStyles, WithStyles, createStyles } from '@material-ui/core/styles';
-
-const styles = createStyles({
-    timeZoneField: {
-        width: "100%",
-    }
-});
 
 const zoneList = moment.tz.names();
 
 
-type Props = WithStyles<typeof styles>
-    & { onChange: (ev: React.ChangeEvent<{ value: unknown }>) => void }
-    & { value: string };
+type Props = {
+    onChange: (ev: React.ChangeEvent<HTMLSelectElement>) => void;
+    value: string;
+};
 
-
-const _TimeZone: React.FC<Props> = ({ classes, onChange, value }: Props) => {
+export const TimeZone: React.FC<Props> = ({ onChange, value }: Props) => {
     return (
-        <FormControl
-            margin="normal"
-            className={classes.timeZoneField}
-        >
-            <InputLabel htmlFor="timezone-input">タイムゾーン</InputLabel>
-            <Select
-                native
+        <label style={{ display: "block", textAlign: "left" }}>
+            <span style={{ display: "block", marginBottom: 6 }}>タイムゾーン</span>
+            <select
                 onChange={onChange}
-                className="timezone"
+                style={{ width: "100%", minHeight: 36, boxSizing: "border-box", padding: "8px 10px" }}
                 value={value}
-                inputProps={{
-                    id: "timezone-input"
-                }}
+                id="timezone-input"
             >
                 {zoneList.map(name => {
                     return <option key={name} value={name}>{name}</option>
                 })}
-            </Select>
-        </FormControl>
+            </select>
+        </label>
     );
 };
-
-export const TimeZone = withStyles(styles)(_TimeZone);

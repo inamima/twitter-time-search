@@ -1,19 +1,6 @@
 import React from "react";
-import {createStyles, withStyles, WithStyles} from "@material-ui/core/styles";
-import {IconButton, List, ListItem, ListItemSecondaryAction, ListItemText} from "@material-ui/core";
-import DeleteIcon from "@material-ui/icons/Delete";
-import SearchIcon from '@material-ui/icons/Search';
 import { Actions } from "../src/state"
 import { datetimeToText, searchAndOpen } from "../src/lib";
-import Typography from '@material-ui/core/Typography';
-import Box from '@material-ui/core/Box'
-
-
-const styles = createStyles({
-    timeZoneField: {
-        width: "100%",
-    }
-});
 
 
 type history = {
@@ -24,7 +11,7 @@ type history = {
 };
 
 
-interface Props extends WithStyles<typeof styles> {
+interface Props {
     histories: Array<history>;
     dispatch: (h: Actions) => void;
 }
@@ -46,35 +33,28 @@ const _HistoryList: React.FC<Props> = ({ histories, dispatch }) => {
         dispatch({ type: "deleteHistory", payload: { index: index }});
     };
 
-    const Item = histories.map((h, index) => {
+    const items = histories.map((h, index) => {
         return (
-            <ListItem button key={index} onClick={() => useHistory(h)}>
-                <ListItemText primary={h.keyword} secondary={`${datetimeToText(h.begin)} - ${datetimeToText(h.end)}`}/>
-                <ListItemSecondaryAction>
-                    <IconButton edge={'start'} onClick={() => searchHistory(h)}>
-                        <SearchIcon />
-                    </IconButton>
-                    <IconButton edge={'start'} onClick={() => deleteHistory(index)}>
-                        <DeleteIcon/>
-                    </IconButton>
-                </ListItemSecondaryAction>
-            </ListItem>
+            <li key={index} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 0", borderBottom: "1px solid #ddd" }}>
+                <button type="button" style={{ flex: 1, textAlign: "left", background: "transparent", border: "none", cursor: "pointer", padding: 0 }} onClick={() => useHistory(h)}>
+                    <div style={{ fontWeight: 600 }}>{h.keyword || "(キーワードなし)"}</div>
+                    <div style={{ color: "#666", fontSize: 13 }}>{datetimeToText(h.begin)} - {datetimeToText(h.end)}</div>
+                </button>
+                <button type="button" onClick={() => searchHistory(h)} aria-label="履歴を検索">検索</button>
+                <button type="button" onClick={() => deleteHistory(index)} aria-label="履歴を削除">削除</button>
+            </li>
         );
     });
 
-    if (Item.length === 0) {
+    if (items.length === 0) {
         return <></>;
     } else {
         return (
             <>
-                <Box pt={3}>
-                    <Typography variant={"h5"} component={"h2"}>検索履歴</Typography>
-                </Box>
-                <List>{Item}</List>
+                <h2 style={{ textAlign: "left", marginTop: 24, marginBottom: 8 }}>検索履歴</h2>
+                <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>{items}</ul>
             </>
         );
     }
 };
-
-
-export const HistoryList = withStyles(styles)(_HistoryList);
+export const HistoryList = _HistoryList;
