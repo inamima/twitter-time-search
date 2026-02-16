@@ -14,3 +14,14 @@ body,
   max-width: 100%;
   overflow-x: hidden;
 }
+
+@supports (-webkit-touch-callout: none) {
+  .ios-shrink-control {
+    width: 80% !important;
+    max-width: 80% !important;
+    inline-size: 80% !important;
+    max-inline-size: 80% !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

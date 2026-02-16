@@ -11,6 +11,7 @@ export const KeywordText: React.FC<Props> = ({ onChange, value }: Props) => {
             <input
                 id="keyword-input"
                 type="text"
+                className="ios-shrink-control"
                 style={{ display: "block", width: "100%", maxWidth: "100%", inlineSize: "100%", maxInlineSize: "100%", minWidth: 0, minHeight: 36, boxSizing: "border-box", padding: "8px 10px" }}
                 value={value}
                 onChange={onChange}
