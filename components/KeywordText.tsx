@@ -6,12 +6,12 @@ type Props = {
 
 export const KeywordText: React.FC<Props> = ({ onChange, value }: Props) => {
     return (
-        <label style={{ display: "block", textAlign: "left" }}>
+        <label style={{ display: "block", textAlign: "left", width: "100%", minWidth: 0 }}>
             <span style={{ display: "block", marginBottom: 6 }}>検索ワード</span>
             <input
                 id="keyword-input"
                 type="text"
-                style={{ width: "100%", minHeight: 36, boxSizing: "border-box", padding: "8px 10px" }}
+                style={{ display: "block", width: "100%", maxWidth: "100%", minWidth: 0, minHeight: 36, boxSizing: "border-box", padding: "8px 10px" }}
                 value={value}
                 onChange={onChange}
             />

@@ -71,7 +71,14 @@ export const Main: React.FC = () => {
                 <form method={"post"} onSubmit={handleSubmit}>
                     <div style={{ display: "grid", gap: 12 }}>
                         <KeywordText value={state.keyword} onChange={onKeywordChange} />
-                        <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
+                        <div
+                            style={{
+                                display: "grid",
+                                gap: 12,
+                                width: "100%",
+                                gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))",
+                            }}
+                        >
                             <BeginDateTime value={state.begin} timeZone={state.timeZone} onChange={onBeginChange} />
                             <EndDateTime value={state.end} timeZone={state.timeZone} onChange={onEndChange} />
                             <TimeZone value={state.timeZone} onChange={onTimeZoneChange} />
